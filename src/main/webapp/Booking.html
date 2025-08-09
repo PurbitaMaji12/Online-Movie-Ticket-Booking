@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Ticket Booking</title>
+  <link rel="stylesheet" href="Booking.css">
+  <style>
+    .selected-seat {
+      background-color: #28a745; 
+      color: white;
+      border-radius: 5px;
+      padding: 5px;
+    }
+    .seat-grid label {
+      display: inline-block;
+      margin: 5px;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+  </style>
+  <script>
+  
+    function updateTotalPrice() {
+      const selectedSeats = document.querySelectorAll('input[name="seat"]:checked');
+      const seatCount = selectedSeats.length;
+      const moviePrice = document.getElementById("movie").value;
+      const totalPrice = seatCount * moviePrice;
+
+      document.getElementById("totalPrice").textContent = `Total Price: Rs${totalPrice}`;
+		const allSeats = document.querySelectorAll('input[name="seat"]');
+      allSeats.forEach(seat => {
+        const label = seat.parentNode;
+        if (seat.checked) {
+          label.classList.add('selected-seat');
+        } else {
+          label.classList.remove('selected-seat');
+        }
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <header>
+    <a href="Home.html">Back</a>
+    <h1>Welcome to Movie Booking</h1>
+    <p>Choose your favorite movie and book tickets now!</p>
+  </header>
+
+  <div class="container">
+  
+    <section class="movie-selection">
+      <h2>Select a Movie</h2>
+      <select id="movie" onchange="updateTotalPrice()" required>
+        <option value="0">Select movie</option>
+        <option value="250">Spiderman (Rs250)</option>
+        <option value="180">Devdas (Rs180)</option>
+        <option value="200">Parineeta (Rs200)</option>
+      </select>
+    </section>
+
+    <section class="date-selection">
+      <h2>Select a Date</h2>
+      <input type="date" id="date" required>
+    </section>
+
+    <section class="seat-selection">
+      <h2>Select Your Seats</h2>
+      <div class="seat-grid">
+        <label><input type="checkbox" name="seat" value="A1" onchange="updateTotalPrice()"> A1</label>
+        <label><input type="checkbox" name="seat" value="A2" onchange="updateTotalPrice()"> A2</label>
+        <label><input type="checkbox" name="seat" value="A3" onchange="updateTotalPrice()"> A3</label>
+        <label><input type="checkbox" name="seat" value="A4" onchange="updateTotalPrice()"> A4</label>
+        <label><input type="checkbox" name="seat" value="B1" onchange="updateTotalPrice()"> B1</label>
+        <label><input type="checkbox" name="seat" value="B2" onchange="updateTotalPrice()"> B2</label>
+        <label><input type="checkbox" name="seat" value="B3" onchange="updateTotalPrice()"> B3</label>
+        <label><input type="checkbox" name="seat" value="B4" onchange="updateTotalPrice()"> B4</label>
+        <label><input type="checkbox" name="seat" value="C1" onchange="updateTotalPrice()"> C1</label>
+        <label><input type="checkbox" name="seat" value="C2" onchange="updateTotalPrice()"> C2</label>
+        <label><input type="checkbox" name="seat" value="C3" onchange="updateTotalPrice()"> C3</label>
+        <label><input type="checkbox" name="seat" value="C4" onchange="updateTotalPrice()"> C4</label>
+      </div>
+    </section>
+
+    <section class="total-price">
+      <p id="totalPrice">Total Price: Rs 0</p>
+    </section>
+
+    <section class="payment">
+      <a href="Login.jsp" class="book-now">Proceed to Payment</a>
+    </section>
+  </div>
+
+</body>
+</html>
